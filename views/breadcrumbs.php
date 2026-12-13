@@ -47,6 +47,18 @@ foreach ( $items as $item ) {
 	}
 }
 
+/**
+ * The SEO extension's graph already carries a BreadcrumbList for single pages
+ * (built from the page's parents, not from this element). Two trails for one
+ * page, possibly disagreeing, is worse than one, so this element leaves the
+ * markup to the graph there and only draws the visible trail.
+ */
+if ( 'none' !== $schema && is_singular() && class_exists( 'FW_SEO_Schema' ) && class_exists( 'FW_SEO_Settings' )
+	&& FW_SEO_Settings::flag( 'schema_enabled', true ) && FW_SEO_Settings::flag( 'schema_breadcrumbs', true )
+	&& ! is_front_page() ) {
+	$schema = 'none';
+}
+
 $microdata = ( $schema === 'microdata' );
 
 $truncate_title = static function ( $text ) use ( $truncate ) {
